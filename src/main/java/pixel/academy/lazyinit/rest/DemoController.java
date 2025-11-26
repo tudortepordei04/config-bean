@@ -32,4 +32,20 @@ public class DemoController {
 //        return "Comparing beans: myChef == secondChef, " + (myChef == secondChef);
 //    }
 
+    @RestController
+    public class DemoController {
+
+
+    private Chef myChef;
+
+    //constructor
+    @Autowired
+    public DemoController (@Qualifier("greekChef") Chef theChef) {
+        myChef = theChef;
+        System.out.println("In constructor: " + getClass().getSimpleName());
+    }
+        @GetMapping("/dailynecipe")
+        public String getDailyRecipe() {
+            return myChef.getDailyRecipe();
+        }
 }
