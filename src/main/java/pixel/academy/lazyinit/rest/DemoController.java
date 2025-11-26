@@ -7,25 +7,25 @@ import org.springframework.web.bind.annotation.RestController;
 import pixel.academy.lazyinit.common.Chef;
 
 
-@RestController
-public class DemoController {
-
-
-
-    private Chef myChef;
-    @Autowired
-    public DemoController(
-            @Qualifier("mexicanChef") Chef theChef) {
-            System.out.println("In constructor: " + getClass().getSimpleName());
-        myChef = theChef;
-
-
-    }
-
-    @GetMapping("/dailyrecipe")
-    public String getDailyRecipe() {
-        return myChef.getDailyRecipe();
-    }
+//@RestController
+//public class DemoController {
+//
+//
+//
+//    private Chef myChef;
+//    @Autowired
+//    public DemoController(
+//            @Qualifier("mexicanChef") Chef theChef) {
+//            System.out.println("In constructor: " + getClass().getSimpleName());
+//        myChef = theChef;
+//
+//
+//    }
+//
+//    @GetMapping("/dailyrecipe")
+//    public String getDailyRecipe() {
+//        return myChef.getDailyRecipe();
+//    }
 
 //    @GetMapping("/check")
 //    public String check() {
@@ -40,12 +40,13 @@ public class DemoController {
 
     //constructor
     @Autowired
-    public DemoController (@Qualifier("greekChef") Chef theChef) {
+    public DemoController (@Qualifier("batmana") Chef theChef) {
         myChef = theChef;
         System.out.println("In constructor: " + getClass().getSimpleName());
     }
-        @GetMapping("/dailynecipe")
+        @GetMapping("/dailyrecipe")
         public String getDailyRecipe() {
             return myChef.getDailyRecipe();
         }
 }
+
